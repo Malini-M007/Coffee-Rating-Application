@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Lovers' Choice — Vote for Your Favourite Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="hero-header">
+            <div class="hero-badge">Artisan Roastery Poll</div>
+            <h1>Coffee Lovers' Choice</h1>
+            <p class="subtitle">Vote for your favourite coffee!</p>
+
+            <div class="stats-bar" aria-live="polite">
+                <div class="stat-pill">
+                    <span class="stat-label">Total Votes</span>
+                    <span class="stat-value" id="total-votes">0</span>
+                </div>
+                <div class="stat-pill leader-pill" id="leader-summary">
+                    <span class="stat-label">Current Leader</span>
+                    <span class="stat-value" id="leader-names">No votes yet</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+        <main>
+            <section class="coffee-grid" id="coffee-grid" aria-label="Coffee voting leaderboard">
+                <div class="loading-state">Brewing the coffee menu...</div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Crafted with Python Flask &amp; SQLite &bull; Every vote is saved live to the database.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
